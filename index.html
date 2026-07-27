@@ -3,1003 +3,352 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  
+  <!-- === SEO & TAMPILAN SHARE WA/DISCORD (META TAGS) === -->
   <title>Bayok Joki Roblox — Premium Service</title>
+  <meta name="description" content="Joki Roblox profesional dari Bayok. Siap bantu capai level maksimal, push rank, atau cari item langka dengan cepat & aman 100%.">
+  
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wahyuw.github.io/"> <!-- Nanti ganti dengan link web aslimu -->
+  <meta property="og:title" content="Bayok Joki Roblox — Premium Service">
+  <meta property="og:description" content="Open slot joki hari ini! Pengerjaan cepat, prioritas VVIP, dan akun dijamin 100% aman.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1200"> <!-- Ini gambar yang akan muncul pas di-share -->
+
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  
+  <!-- Memanggil Library Vanilla Tilt untuk Efek 3D -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js" integrity="sha512-RX/OFugIG/bvlRQEXrqjR+DvuZo73O3RQF39FwZcweQ14/x/O9jQn+e6uI2Fz6Q8qQkZya90Q82/Q5zH61l8nA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
   <style>
     :root {
-      --bg: #05050a;
-      --surface: #0d0d18;
-      --card: #12121f;
-      --border: rgba(120,80,255,0.18);
+      --bg: #030305;
+      --surface: #0a0a12;
+      --card: #10101a;
+      --border: rgba(120,80,255,0.25);
       --accent: #7c3aed;
       --accent2: #e040fb;
+      --cyan: #00f0ff;
       --gold: #f5c842;
-      --gold2: #ffd700;
+      --gold2: #ff9f00;
+      --wa-green: #25D366;
       --text: #f0eeff;
       --muted: #8a8aaa;
-      --glow: 0 0 40px rgba(124,58,237,0.35);
-      --glow-gold: 0 0 40px rgba(245,200,66,0.35);
+      --glow: 0 0 40px rgba(124,58,237,0.4);
+      --glow-gold: 0 0 40px rgba(245,200,66,0.4);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      overflow-x: hidden;
-      min-height: 100vh;
+      background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden; min-height: 100vh;
     }
 
-    /* NOISE OVERLAY */
+    /* NOISE OVERLAY & MESH GRADIENT */
     body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 50;
     }
-
-    /* MESH GRADIENT BG */
     .mesh {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
       background:
-        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(124,58,237,0.18) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 60% at 80% 80%, rgba(224,64,251,0.12) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 40% at 50% 50%, rgba(124,58,237,0.08) 0%, transparent 70%);
+        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(124,58,237,0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 80% 80%, rgba(224,64,251,0.1) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 50% 100%, rgba(0,240,255,0.05) 0%, transparent 70%);
     }
 
-    /* NAV */
+    /* === NAVBAR & HAMBURGER MENU === */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.1rem 5%;
-      background: rgba(5,5,10,0.7);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%; background: rgba(3,3,5,0.6); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border); transition: padding 0.3s ease;
     }
-
+    nav.scrolled { padding: 0.8rem 5%; background: rgba(3,3,5,0.9); }
     .nav-logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.7rem;
-      letter-spacing: 3px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 3px;
+      background: linear-gradient(135deg, var(--cyan), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 20px rgba(0,240,255,0.3);
+      position: relative; z-index: 101;
     }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
+    
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
     .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      transition: color 0.3s;
+      color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 600;
+      letter-spacing: 0.5px; transition: color 0.3s, text-shadow 0.3s;
     }
-
-    .nav-links a:hover { color: var(--text); }
-
+    .nav-links a:hover { color: var(--text); text-shadow: 0 0 10px var(--accent); }
     .nav-cta {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: white !important;
-      padding: 0.5rem 1.3rem;
-      border-radius: 50px;
-      font-weight: 600 !important;
-      transition: opacity 0.3s, transform 0.2s !important;
+      background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white !important;
+      padding: 0.6rem 1.5rem; border-radius: 50px; box-shadow: 0 0 15px rgba(124,58,237,0.4);
+      transition: transform 0.3s, box-shadow 0.3s !important;
     }
+    .nav-cta:hover { transform: translateY(-2px) !important; box-shadow: var(--glow); }
 
-    .nav-cta:hover { opacity: 0.9; transform: scale(1.04) !important; color: white !important; }
+    /* Hamburger Icon */
+    .hamburger {
+      display: none; flex-direction: column; cursor: pointer; gap: 6px; z-index: 101;
+    }
+    .hamburger span {
+      width: 28px; height: 3px; background-color: var(--text); border-radius: 3px;
+      transition: all 0.3s ease-in-out;
+    }
 
     /* HERO */
     .hero {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 8rem 5% 5rem;
+      position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 8rem 5% 5rem;
     }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(124,58,237,0.15);
-      border: 1px solid rgba(124,58,237,0.4);
-      border-radius: 50px;
-      padding: 0.4rem 1.1rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #c4a8ff;
-      margin-bottom: 2rem;
-      animation: fadeUp 0.8s ease both;
+    .live-status {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.3);
+      padding: 0.4rem 1.2rem; border-radius: 50px; font-size: 0.8rem; font-weight: 700;
+      color: #00ff88; margin-bottom: 2rem; letter-spacing: 1px; animation: fadeUp 0.8s ease both;
     }
-
-    .hero-badge .dot {
-      width: 7px; height: 7px;
-      background: #7c3aed;
-      border-radius: 50%;
-      animation: pulse 1.5s infinite;
+    .live-dot {
+      width: 8px; height: 8px; background: #00ff88; border-radius: 50%;
+      box-shadow: 0 0 10px #00ff88; animation: blink 1.5s infinite;
     }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.4); }
-    }
-
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
     .hero h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(4rem, 12vw, 9rem);
-      line-height: 0.9;
-      letter-spacing: 4px;
-      animation: fadeUp 0.8s 0.1s ease both;
+      font-family: 'Bebas Neue', sans-serif; font-size: clamp(4rem, 12vw, 8.5rem);
+      line-height: 0.9; letter-spacing: 4px; animation: fadeUp 0.8s 0.1s ease both;
     }
-
     .hero h1 span {
-      display: block;
-      background: linear-gradient(135deg, #a78bfa, var(--accent2), #7c3aed);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      display: block; background: linear-gradient(135deg, var(--cyan), var(--accent2), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-
-    .hero-sub {
-      margin-top: 1.5rem;
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 520px;
-      line-height: 1.7;
-      animation: fadeUp 0.8s 0.2s ease both;
-    }
-
-    .hero-sub strong { color: var(--text); }
-
-    .hero-btns {
-      display: flex;
-      gap: 1rem;
-      margin-top: 2.5rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      animation: fadeUp 0.8s 0.3s ease both;
-    }
-
+    .hero-sub { margin-top: 1.5rem; font-size: 1.15rem; color: var(--muted); max-width: 600px; line-height: 1.8; animation: fadeUp 0.8s 0.2s ease both; }
+    .hero-btns { display: flex; gap: 1.2rem; margin-top: 2.5rem; flex-wrap: wrap; justify-content: center; animation: fadeUp 0.8s 0.3s ease both; }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: white;
-      padding: 0.85rem 2rem;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-decoration: none;
-      letter-spacing: 0.5px;
-      box-shadow: var(--glow);
-      transition: transform 0.2s, box-shadow 0.3s;
+      display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white; padding: 1rem 2.5rem; border-radius: 50px; font-weight: 700; text-decoration: none;
+      letter-spacing: 1px; box-shadow: var(--glow); transition: transform 0.2s, box-shadow 0.3s;
     }
-
-    .btn-primary:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 0 60px rgba(124,58,237,0.5);
-    }
-
+    .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 0 60px rgba(124,58,237,0.6); }
     .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      padding: 0.85rem 2rem;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: border-color 0.3s, background 0.3s;
+      display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03); color: var(--text); padding: 1rem 2.5rem; border-radius: 50px;
+      font-weight: 600; text-decoration: none; backdrop-filter: blur(10px); transition: 0.3s;
     }
-
-    .btn-outline:hover {
-      border-color: rgba(124,58,237,0.6);
-      background: rgba(124,58,237,0.08);
-    }
-
+    .btn-outline:hover { border-color: var(--wa-green); background: rgba(37,211,102,0.1); transform: translateY(-3px); }
     .hero-stats {
-      display: flex;
-      gap: 3rem;
-      margin-top: 4rem;
-      animation: fadeUp 0.8s 0.4s ease both;
-      flex-wrap: wrap;
-      justify-content: center;
+      display: flex; gap: 4rem; margin-top: 5rem; animation: fadeUp 0.8s 0.4s ease both; flex-wrap: wrap;
+      justify-content: center; background: rgba(10,10,18,0.5); padding: 2rem 4rem; border-radius: 30px;
+      border: 1px solid var(--border); backdrop-filter: blur(10px);
     }
-
-    .stat {
-      text-align: center;
-    }
-
+    .stat { text-align: center; }
     .stat-num {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.4rem;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: 2px;
+      font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem;
+      background: linear-gradient(135deg, var(--accent), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 2px;
     }
-
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    /* SCROLL INDICATOR */
-    .scroll-down {
-      margin-top: 3rem;
-      animation: bounce 2s infinite, fadeUp 0.8s 0.5s ease both;
-      color: var(--muted);
-      font-size: 0.8rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .scroll-down::after {
-      content: '';
-      display: block;
-      width: 1px;
-      height: 40px;
-      background: linear-gradient(to bottom, var(--accent), transparent);
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .stat-label { font-size: 0.85rem; color: var(--muted); letter-spacing: 1px; font-weight: 600; text-transform: uppercase; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
     /* SECTION COMMONS */
-    section {
-      position: relative;
-      z-index: 1;
-      padding: 6rem 5%;
-    }
-
+    section { position: relative; z-index: 1; padding: 7rem 5%; }
     .section-label {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--accent2);
-      margin-bottom: 0.8rem;
+      display: inline-block; font-size: 0.8rem; font-weight: 800; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 1rem; background: rgba(0,240,255,0.1); padding: 0.3rem 1rem; border-radius: 50px;
     }
+    .section-title { font-family: 'Syne', sans-serif; font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 1rem; }
+    .section-desc { color: var(--muted); max-width: 550px; line-height: 1.7; font-size: 1.05rem; }
+    .section-header { text-align: center; margin-bottom: 5rem; }
+    .section-header .section-desc { margin: 0 auto; }
 
-    .section-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 1rem;
-    }
-
-    .section-desc {
-      color: var(--muted);
-      max-width: 500px;
-      line-height: 1.7;
-      font-size: 1rem;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-
-    .section-header .section-desc {
-      margin: 0 auto;
-    }
-
-    /* ABOUT / HOW IT WORKS */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .step-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2rem;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.3s, border-color 0.3s;
-    }
-
-    .step-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .step-card:hover { transform: translateY(-4px); border-color: rgba(124,58,237,0.4); }
-    .step-card:hover::before { opacity: 1; }
-
-    .step-num {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 3.5rem;
-      color: rgba(124,58,237,0.15);
-      line-height: 1;
-      margin-bottom: 0.5rem;
-    }
-
-    .step-icon {
-      font-size: 2rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .step-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-
-    .step-desc {
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
+    /* CARA KERJA */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; max-width: 1100px; margin: 0 auto; }
+    .step-card { background: rgba(16,16,26,0.6); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 24px; padding: 2.5rem; position: relative; overflow: hidden; transform-style: preserve-3d; }
+    .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(124,58,237,0.1); line-height: 1; position: absolute; top: 20px; right: 20px; z-index: -1; }
+    .step-icon { font-size: 2.5rem; margin-bottom: 1rem; transform: translateZ(30px); }
+    .step-title { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.8rem; transform: translateZ(20px); }
+    .step-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.6; transform: translateZ(10px); }
 
     /* PRICING */
-    .pricing {
-      background: var(--surface);
-    }
-
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .price-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 2.5rem;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.3s;
-    }
-
-    .price-card:hover { transform: translateY(-6px); }
-
-    /* REGULAR */
-    .price-card.regular {
-      border-color: rgba(120,80,255,0.25);
-    }
-
-    /* VVIP */
-    .price-card.vvip {
-      border-color: rgba(245,200,66,0.4);
-      background: linear-gradient(160deg, #16130a 0%, var(--card) 60%);
-    }
-
+    .pricing { background: var(--surface); position: relative; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; max-width: 900px; margin: 0 auto; }
+    .price-card { background: var(--card); border: 1px solid var(--border); border-radius: 30px; padding: 3rem; position: relative; }
+    .price-card.vvip { border: none; background: #0a0a10; }
     .price-card.vvip::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 28px;
-      background: linear-gradient(135deg, rgba(245,200,66,0.06), transparent);
-      pointer-events: none;
+      content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+      background: linear-gradient(45deg, var(--gold), transparent, var(--gold2), transparent);
+      z-index: -1; border-radius: 32px; animation: rotateBorder 4s linear infinite; background-size: 200% 200%;
     }
-
-    .vvip-glow {
-      position: absolute;
-      top: -40px; right: -40px;
-      width: 180px; height: 180px;
-      background: radial-gradient(circle, rgba(245,200,66,0.25), transparent 70%);
-      pointer-events: none;
-    }
-
+    @keyframes rotateBorder { 0% { background-position: 0% 0%; } 100% { background-position: 200% 200%; } }
     .price-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      padding: 0.3rem 0.9rem;
-      border-radius: 50px;
-      margin-bottom: 1.5rem;
+      display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 800;
+      letter-spacing: 2px; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 50px; margin-bottom: 1.5rem;
     }
-
     .price-badge.regular { background: rgba(124,58,237,0.15); color: #c4a8ff; border: 1px solid rgba(124,58,237,0.3); }
     .price-badge.vvip { background: rgba(245,200,66,0.12); color: var(--gold); border: 1px solid rgba(245,200,66,0.4); }
-
-    .price-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.2rem;
-      letter-spacing: 3px;
-      margin-bottom: 0.5rem;
-    }
-
-    .price-card.vvip .price-name {
-      background: linear-gradient(135deg, var(--gold), var(--gold2), #ff9f00);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .price-tagline {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 1.5rem;
-      line-height: 1.6;
-    }
-
-    .price-amount {
-      display: flex;
-      align-items: baseline;
-      gap: 0.3rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .price-currency {
-      font-size: 1.1rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .price-num {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 3.5rem;
-      letter-spacing: 2px;
-    }
-
+    .price-name { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; letter-spacing: 3px; margin-bottom: 0.5rem; }
+    .price-card.vvip .price-name { background: linear-gradient(135deg, var(--gold), var(--gold2), #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .price-amount { display: flex; align-items: baseline; gap: 0.3rem; margin-bottom: 0.5rem; }
+    .price-currency { font-size: 1.2rem; color: var(--muted); font-weight: 600; }
+    .price-num { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; letter-spacing: 2px; }
     .price-card.regular .price-num { color: #a78bfa; }
     .price-card.vvip .price-num { background: linear-gradient(135deg, var(--gold), var(--gold2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-
-    .price-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 2rem;
-    }
-
-    .price-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 1.5rem 0;
-    }
-
-    .price-features {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-      margin-bottom: 2rem;
-    }
-
-    .price-features li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.7rem;
-      font-size: 0.9rem;
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    .feat-icon {
-      flex-shrink: 0;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.65rem;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
+    .price-features { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; margin-top: 2rem; }
+    .price-features li { display: flex; align-items: flex-start; gap: 0.8rem; font-size: 0.95rem; color: var(--text); line-height: 1.5; }
+    .feat-icon { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; margin-top: 2px; }
     .feat-icon.check { background: rgba(124,58,237,0.2); color: #a78bfa; }
     .feat-icon.gold { background: rgba(245,200,66,0.15); color: var(--gold); }
+    .btn-order-regular, .btn-order-vvip { display: block; text-align: center; padding: 1rem; border-radius: 16px; font-weight: 800; text-decoration: none; font-size: 1rem; letter-spacing: 1px; transition: 0.3s; }
+    .btn-order-regular { background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.5); color: #c4a8ff; }
+    .btn-order-regular:hover { background: var(--accent); color: white; transform: translateY(-2px); }
+    .btn-order-vvip { background: linear-gradient(135deg, var(--gold), var(--gold2)); color: #1a1000; box-shadow: var(--glow-gold); }
+    .btn-order-vvip:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.1); }
 
-    .btn-order-regular {
-      display: block;
-      text-align: center;
-      background: rgba(124,58,237,0.15);
-      border: 1.5px solid rgba(124,58,237,0.5);
-      color: #c4a8ff;
-      padding: 0.9rem;
-      border-radius: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 0.95rem;
-      letter-spacing: 0.5px;
-      transition: background 0.3s, transform 0.2s;
+    /* --- BAGIAN VIDEO CLIP VVIP --- */
+    .video-container {
+      max-width: 800px; margin: 0 auto; border-radius: 24px; overflow: hidden;
+      border: 2px solid rgba(245,200,66,0.6); box-shadow: var(--glow-gold);
+      position: relative; background: #000;
     }
-
-    .btn-order-regular:hover {
-      background: rgba(124,58,237,0.3);
-      transform: scale(1.02);
+    .video-container::after {
+      content: 'HANYA RAW CLIP (TANPA EDIT)';
+      position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.7);
+      color: var(--gold); padding: 5px 12px; border-radius: 8px;
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 1px;
+      border: 1px solid rgba(245,200,66,0.4); backdrop-filter: blur(5px); pointer-events: none;
     }
-
-    .btn-order-vvip {
-      display: block;
-      text-align: center;
-      background: linear-gradient(135deg, var(--gold), var(--gold2), #ff9f00);
-      color: #1a1000;
-      padding: 0.9rem;
-      border-radius: 14px;
-      font-weight: 800;
-      text-decoration: none;
-      font-size: 0.95rem;
-      letter-spacing: 0.5px;
-      box-shadow: var(--glow-gold);
-      transition: opacity 0.3s, transform 0.2s;
-    }
-
-    .btn-order-vvip:hover {
-      opacity: 0.92;
-      transform: scale(1.02);
-    }
+    .vvip-video { width: 100%; display: block; border-radius: 22px; }
 
     /* TESTIMONIALS */
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .testi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 1.8rem;
-      transition: transform 0.3s, border-color 0.3s;
-    }
-
-    .testi-card:hover { transform: translateY(-3px); border-color: rgba(124,58,237,0.35); }
-
-    .testi-stars {
-      color: var(--gold);
-      font-size: 0.85rem;
-      margin-bottom: 1rem;
-      letter-spacing: 2px;
-    }
-
-    .testi-text {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 1.2rem;
-      font-style: italic;
-    }
-
-    .testi-user {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-    }
-
-    .testi-avatar {
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      background: rgba(124,58,237,0.15);
-    }
-
-    .testi-name {
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    .testi-role {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .testi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 2rem; transform-style: preserve-3d; }
+    .testi-stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 3px; transform: translateZ(20px); }
+    .testi-text { font-size: 0.95rem; color: var(--text); line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; transform: translateZ(15px); }
+    .testi-user { display: flex; align-items: center; gap: 1rem; transform: translateZ(25px); }
+    .testi-avatar { width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; background: rgba(124,58,237,0.15); border: 1px solid var(--border); }
+    .testi-name { font-weight: 700; font-size: 1rem; }
+    .testi-role { font-size: 0.8rem; color: var(--accent2); font-weight: 600; }
 
     /* FAQ */
-    .faq {
-      background: var(--surface);
-    }
+    .faq-list { max-width: 750px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: 0.3s; }
+    .faq-item:hover { border-color: var(--cyan); box-shadow: 0 0 15px rgba(0,240,255,0.1); }
+    .faq-q { padding: 1.5rem; font-weight: 700; font-size: 1.05rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+    .faq-arrow { color: var(--cyan); font-size: 1rem; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); color: var(--accent2); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; color: var(--muted); font-size: 0.95rem; line-height: 1.7; padding: 0 1.5rem; }
+    .faq-item.open .faq-a { max-height: 300px; padding: 0 1.5rem 1.5rem; }
 
-    .faq-list {
-      max-width: 700px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
+    /* CONTACT & FOOTER */
+    .contact-box { max-width: 700px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 32px; padding: 4rem 3rem; position: relative; overflow: hidden; text-align: center; }
+    
+    .wa-btn { display: inline-flex; align-items: center; gap: 0.8rem; background: var(--wa-green); color: white; padding: 1.2rem 2.5rem; border-radius: 16px; font-weight: 800; font-size: 1.1rem; text-decoration: none; transition: 0.3s; box-shadow: 0 10px 30px rgba(37,211,102,0.3); }
+    .wa-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 15px 40px rgba(37,211,102,0.5); }
+    
+    .wa-group-btn { display: inline-flex; align-items: center; gap: 0.8rem; background: rgba(37,211,102,0.1); border: 1px solid var(--wa-green); color: var(--wa-green); padding: 1.2rem 2.5rem; border-radius: 16px; font-weight: 800; font-size: 1.1rem; text-decoration: none; transition: 0.3s; }
+    .wa-group-btn:hover { background: var(--wa-green); color: white; transform: translateY(-3px) scale(1.05); }
 
-    .faq-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-    }
+    .contact-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
 
-    .faq-q {
-      padding: 1.3rem 1.5rem;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: color 0.3s;
-      user-select: none;
-    }
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 4rem 5% 2rem; text-align: center; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; letter-spacing: 4px; background: linear-gradient(135deg, var(--cyan), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
+    .footer-tiktok { display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 50px; padding: 0.6rem 1.5rem; text-decoration: none; color: var(--text); font-weight: 700; transition: 0.3s; margin-bottom: 2rem; }
+    .footer-tiktok:hover { background: var(--accent); border-color: var(--accent); transform: scale(1.05); }
+    .wave-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 0 10%; }
 
-    .faq-q:hover { color: #c4a8ff; }
-
-    .faq-arrow {
-      color: var(--accent);
-      font-size: 1rem;
-      transition: transform 0.3s;
-      flex-shrink: 0;
-    }
-
-    .faq-item.open .faq-arrow { transform: rotate(180deg); }
-
-    .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s ease, padding 0.3s;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.7;
-      padding: 0 1.5rem;
-    }
-
-    .faq-item.open .faq-a {
-      max-height: 200px;
-      padding: 0 1.5rem 1.3rem;
-    }
-
-    /* CONTACT */
-    .contact-section {
-      text-align: center;
-    }
-
-    .contact-box {
-      max-width: 580px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 3rem 2.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .contact-box::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-    }
-
-    .contact-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 2rem;
-      font-weight: 800;
-      margin-bottom: 0.7rem;
-    }
-
-    .contact-sub {
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      margin-bottom: 2rem;
-    }
-
-    .discord-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.8rem;
-      background: #5865F2;
-      color: white;
-      padding: 1rem 2rem;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 1rem;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.3s;
-      box-shadow: 0 0 30px rgba(88,101,242,0.3);
-      margin-bottom: 1rem;
-    }
-
-    .discord-btn:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 0 50px rgba(88,101,242,0.5);
-    }
-
-    .discord-icon {
-      width: 24px; height: 24px;
-    }
-
-    .contact-note {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 1rem;
-    }
-
-    .contact-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      justify-content: center;
-      margin-top: 1.5rem;
-    }
-
-    .contact-tag {
-      background: rgba(124,58,237,0.1);
-      border: 1px solid rgba(124,58,237,0.25);
-      color: #c4a8ff;
-      padding: 0.3rem 0.9rem;
-      border-radius: 50px;
-      font-size: 0.78rem;
-      font-weight: 500;
-    }
-
-    /* FOOTER */
-    footer {
-      position: relative;
-      z-index: 1;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 3rem 5% 2rem;
-      text-align: center;
-    }
-
-    .footer-logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2rem;
-      letter-spacing: 4px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.5rem;
-    }
-
-    .footer-tagline {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .footer-tiktok {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 50px;
-      padding: 0.5rem 1.2rem;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: background 0.3s, border-color 0.3s;
-      margin-bottom: 1.5rem;
-    }
-
-    .footer-tiktok:hover {
-      background: rgba(255,255,255,0.08);
-      border-color: rgba(255,255,255,0.2);
-    }
-
-    .tiktok-icon {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    .footer-thanks {
-      color: var(--muted);
-      font-size: 0.85rem;
-      line-height: 1.8;
-      max-width: 460px;
-      margin: 0 auto 1.5rem;
-    }
-
-    .footer-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 1.5rem 0;
-    }
-
-    .footer-copy {
-      color: rgba(138,138,170,0.5);
-      font-size: 0.75rem;
-      letter-spacing: 0.5px;
-    }
-
-    .footer-copy span {
-      color: var(--accent2);
-    }
-
-    /* FLOATING DECORATIVE */
-    .float-orb {
-      position: fixed;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 0;
-      filter: blur(80px);
-      animation: orb-float 8s ease-in-out infinite;
-    }
-
-    .orb1 {
-      width: 400px; height: 400px;
-      background: rgba(124,58,237,0.08);
-      top: 10%; left: -10%;
-      animation-delay: 0s;
-    }
-
-    .orb2 {
-      width: 300px; height: 300px;
-      background: rgba(224,64,251,0.07);
-      bottom: 20%; right: -8%;
-      animation-delay: 3s;
-    }
-
-    @keyframes orb-float {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-30px) scale(1.05); }
-    }
-
-    /* DIVIDER */
-    .wave-divider {
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
-      opacity: 0.3;
-    }
-
-    /* RESPONSIVE */
+    /* === RESPONSIVE & MOBILE MENU === */
     @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .hero-stats { gap: 1.5rem; }
-      .pricing-grid { grid-template-columns: 1fr; max-width: 380px; }
-      section { padding: 4rem 5%; }
-      .contact-box { padding: 2rem 1.5rem; }
+      .hamburger { display: flex; }
+      .nav-links {
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(10, 10, 18, 0.98); backdrop-filter: blur(15px);
+        flex-direction: column; align-items: center; padding: 2rem 0; gap: 1.5rem;
+        transform: translateY(-150%); opacity: 0; transition: all 0.4s ease-in-out;
+        z-index: -1; border-bottom: 1px solid var(--border);
+      }
+      .nav-links.active { transform: translateY(0); opacity: 1; z-index: 99; }
+      
+      /* Animasi Hamburger menjadi 'X' */
+      .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+      .hamburger.active span:nth-child(2) { opacity: 0; }
+      .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+
+      .hero-stats { gap: 2rem; padding: 1.5rem; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+      section { padding: 5rem 5%; } 
+      .contact-box { padding: 3rem 1.5rem; }
     }
   </style>
 </head>
 <body>
 
 <div class="mesh"></div>
-<div class="float-orb orb1"></div>
-<div class="float-orb orb2"></div>
 
 <!-- NAV -->
-<nav>
+<nav id="navbar">
   <div class="nav-logo">Bayok</div>
-  <ul class="nav-links">
-    <li><a href="#about">Tentang</a></li>
+  
+  <!-- Ikon Garis Tiga (Hamburger) untuk Mobile -->
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#home">Beranda</a></li>
+    <li><a href="#about">Cara Kerja</a></li>
     <li><a href="#pricing">Harga</a></li>
-    <li><a href="#testimonial">Review</a></li>
-    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#vvip-video">Clip VVIP</a></li>
     <li><a href="#contact" class="nav-cta">Order Sekarang</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <div class="hero-badge">
-    <div class="dot"></div>
-    Joki Roblox Violence Distric Terpercaya
-  </div>
-  <h1>
-    LEVEL UP<br>
-    <span>BERSAMA KAMI</span>
-  </h1>
-  <p class="hero-sub">
-    Joki Roblox profesional dari <strong>Bayok</strong> — streamer berpengalaman yang siap bantu kamu capai level, rank, atau item apapun dengan <strong>aman, cepat, dan terpercaya.</strong>
-  </p>
+  <div class="live-status"><div class="live-dot"></div>🟢 Slot Joki Tersedia Hari Ini</div>
+  <h1>LEVEL UP<br><span>BERSAMA KAMI</span></h1>
+  <p class="hero-sub" id="typewriter"></p>
   <div class="hero-btns">
-    <a href="#pricing" class="btn-primary">
-      🎮 Lihat Paket
-    </a>
-    <a href="https://discord.gg/fMEyaCd6" class="btn-outline">
-      💬 Chat Langsung
-    </a>
+    <a href="#pricing" class="btn-primary">🎮 Lihat Paket</a>
+    <a href="https://wa.me/62882008260963?text=halo%20kak%20aku%20mau%20order%20joki%20dong" target="_blank" class="btn-outline">💬 Chat WhatsApp</a>
   </div>
   <div class="hero-stats">
-    <div class="stat">
-      <div class="stat-num">9+</div>
-      <div class="stat-label">Order Selesai</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">100%</div>
-      <div class="stat-label">Aman & Trusted</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">24/7</div>
-      <div class="stat-label">Siap Melayani</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">9.9★</div>
-      <div class="stat-label">Rating Pelanggan</div>
-    </div>
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Order Selesai</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Anti Hack/Ban</div></div>
+    <div class="stat"><div class="stat-num">9.9★</div><div class="stat-label">Rating</div></div>
   </div>
-  <div class="scroll-down">Scroll</div>
 </section>
 
 <div class="wave-divider"></div>
 
-<!-- HOW IT WORKS -->
+<!-- CARA KERJA -->
 <section id="about">
   <div class="section-header">
-    <div class="section-label">Cara Kerja</div>
+    <div class="section-label">Langkah Mudah</div>
     <h2 class="section-title">Gimana Cara Ordernya?</h2>
-    <p class="section-desc">Prosesnya super gampang dan cepat. Cuma 4 langkah dan akun kamu langsung naik level!</p>
+    <p class="section-desc">Cuma butuh 4 langkah simpel, akun Roblox kamu langsung diproses oleh tim profesional.</p>
   </div>
   <div class="steps">
-    <div class="step-card">
-      <div class="step-num">01</div>
-      <div class="step-icon">📋</div>
-      <div class="step-title">Pilih Paket</div>
-      <div class="step-desc">Pilih paket Regular atau VVIP sesuai kebutuhan dan budget kamu.</div>
+    <div class="step-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+      <div class="step-num">01</div><div class="step-icon">📋</div>
+      <div class="step-title">Pilih Paket</div><div class="step-desc">Pilih paket Regular atau VVIP sesuai kebutuhan.</div>
     </div>
-    <div class="step-card">
-      <div class="step-num">02</div>
-      <div class="step-icon">💬</div>
-      <div class="step-title">Hubungi Kami</div>
-      <div class="step-desc">Chat langsung ke Discord kami. Ceritakan kebutuhan dan game Roblox-mu.</div>
+    <div class="step-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+      <div class="step-num">02</div><div class="step-icon">💬</div>
+      <div class="step-title">Chat WhatsApp</div><div class="step-desc">Hubungi admin di WA. Ceritakan target game Roblox-mu.</div>
     </div>
-    <div class="step-card">
-      <div class="step-num">03</div>
-      <div class="step-icon">💳</div>
-      <div class="step-title">Bayar & Konfirmasi</div>
-      <div class="step-desc">Lakukan pembayaran sesuai paket, lalu kirim bukti ke admin kami.</div>
+    <div class="step-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+      <div class="step-num">03</div><div class="step-icon">💳</div>
+      <div class="step-title">Pembayaran</div><div class="step-desc">Lakukan pembayaran & kirim bukti struk ke WA admin.</div>
     </div>
-    <div class="step-card">
-      <div class="step-num">04</div>
-      <div class="step-icon">🚀</div>
-      <div class="step-title">Proses & Done!</div>
-      <div class="step-desc">Joki langsung dikerjakan oleh tim kami. Progress bisa kamu pantau real-time.</div>
+    <div class="step-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+      <div class="step-num">04</div><div class="step-icon">🚀</div>
+      <div class="step-title">Duduk Manis!</div><div class="step-desc">Joki langsung dikerjakan. Progress bisa dipantau real-time.</div>
     </div>
   </div>
 </section>
@@ -1009,97 +358,65 @@
 <!-- PRICING -->
 <section id="pricing" class="pricing">
   <div class="section-header">
-    <div class="section-label">Paket Layanan</div>
+    <div class="section-label">Daftar Harga</div>
     <h2 class="section-title">Pilih Paket Terbaikmu</h2>
-    <p class="section-desc">Dua pilihan paket yang bisa disesuaikan dengan kebutuhan dan keinginan kamu.</p>
+    <p class="section-desc">Harga transparan, pengerjaan cepat. Pilih layanan yang paling pas buat akunmu.</p>
   </div>
   <div class="pricing-grid">
-
-    <!-- REGULAR -->
-    <div class="price-card regular">
+    <div class="price-card regular" data-tilt data-tilt-max="5" data-tilt-speed="400">
       <div class="price-badge regular">⚡ Regular</div>
       <div class="price-name">REGULAR</div>
-      <p class="price-tagline">
-        Paket standar yang tetap berkualitas. Cocok buat kamu yang mau naik level tanpa perlu fitur ekstra. Dikerjakan dengan serius dan tepat waktu.
-      </p>
-      <div class="price-amount">
-        <span class="price-currency">Rp</span>
-        <span class="price-num">12K</span>
-      </div>
-      <div class="price-note">mulai dari / tergantung request</div>
-      <div class="price-divider"></div>
+      <p class="price-tagline">Paket standar berkualitas. Cocok buat kamu yang mau naik level santai tanpa perlu fitur ekstra.</p>
+      <div class="price-amount"><span class="price-currency">Rp</span><span class="price-num">10K</span></div>
+      <div style="font-size:0.8rem; color:var(--muted); margin-bottom:1rem;">*Mulai dari (tergantung request)</div>
+      <hr style="border:none; height:1px; background:var(--border);">
       <ul class="price-features">
-        <li>
-          <span class="feat-icon check">✓</span>
-          Joki level  / sesuai permintaan kalian
-        </li>
-        <li>
-          <span class="feat-icon check">✓</span>
-          Pengerjaan dalam antrian normal (1–3 hari)
-        </li>
-        <li>
-          <span class="feat-icon check">✓</span>
-          Laporan selesai via Discord
-        </li>
-        <li>
-          <span class="feat-icon check">✓</span>
-          Keamanan akun terjaga dan aman banget
-        </li>
-        <li>
-          <span class="feat-icon check">✓</span>
-          Revisi 1x jika ada kendala
-        </li>
+        <li><span class="feat-icon check">✓</span> Joki level sesuai permintaan</li>
+        <li><span class="feat-icon check">✓</span> Pengerjaan antrian normal (1–3 hari)</li>
+        <li><span class="feat-icon check">✓</span> Laporan selesai via WhatsApp</li>
+        <li><span class="feat-icon check">✓</span> Keamanan akun 100% terjaga</li>
+        <li><span class="feat-icon check">✓</span> Revisi 1x jika ada kendala</li>
       </ul>
-      <a href="https://sociabuzz.com/bayok/tribe" target="_blank" class="btn-order-regular">⚡ Order Regular</a>
+      <a href="https://wa.me/62882008260963?text=Halo%20Admin,%20kak%20mau%20order%20joki%20reguler%20dong." target="_blank" class="btn-order-regular">Order Regular</a>
     </div>
 
-    <!-- VVIP -->
-    <div class="price-card vvip">
-      <div class="vvip-glow"></div>
-      <div class="price-badge vvip">👑 VVIP</div>
+    <div class="price-card vvip" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.3">
+      <div class="price-badge vvip">👑 VVIP PRIORITAS</div>
       <div class="price-name">V V I P</div>
-      <p class="price-tagline">
-        Paket premium eksklusif untuk kamu yang ingin pelayanan terbaik — prioritas utama, dikerjakan lebih cepat, dan dapat bonus spesial!
-      </p>
-      <div class="price-amount">
-        <span class="price-currency" style="color: var(--gold)">Rp</span>
-        <span class="price-num">14K</span>
-      </div>
-      <div class="price-note" style="color: rgba(245,200,66,0.5)">mulai dari / tergantung request</div>
-      <div class="price-divider" style="background: rgba(245,200,66,0.2)"></div>
+      <p class="price-tagline" style="color:#aaa;">Paket premium eksklusif. Dikerjakan duluan tanpa antri panjang plus bonus spesial!</p>
+      <div class="price-amount"><span class="price-currency" style="color:var(--gold)">Rp</span><span class="price-num">12K</span></div>
+      <div style="font-size:0.8rem; color:rgba(245,200,66,0.7); margin-bottom:1rem;">*Mulai dari (tergantung request)</div>
+      <hr style="border:none; height:1px; background:rgba(245,200,66,0.2);">
       <ul class="price-features">
-        <li>
-          <span class="feat-icon gold">★</span>
-          Dapet clip  Moment dagger atau gocek,sesuai permintaan 
-        </li>
-        <li>
-          <span class="feat-icon gold">★</span>
-          Prioritas antrian — dikerjakan duluan
-        </li>
-        <li>
-          <span class="feat-icon gold">★</span>
-          Pengerjaan kilat (max 24 jam) Insyaallah
-        </li>
-        <li>
-          <span class="feat-icon gold">★</span>
-          Update progress real-time setiap 4 jam
-        </li>
-        <li>
-          <span class="feat-icon gold">★</span>
-          Laporan selesai via Discord
-        </li>
-        <li>
-          <span class="feat-icon gold">★</span>
-          Revisi 2x jika ada kendala
-        </li>
-        <li>
-          <span class="feat-icon gold">★</span>
-          Keamanan akun terjaga dan aman banget
-        </li>
+        <li><span class="feat-icon gold">★</span> <b>Prioritas Utama</b> — tanpa antri</li>
+        <li><span class="feat-icon gold">★</span> Pengerjaan kilat (Max 24 Jam)</li>
+        <li><span class="feat-icon gold">★</span> Free clip moment (dagger/gocek)</li>
+        <li><span class="feat-icon gold">★</span> Update progress real-time tiap 4 jam</li>
+        <li><span class="feat-icon gold">★</span> Akses Grup Komunitas WhatsApp</li>
       </ul>
-      <a href="https://sociabuzz.com/bayok/tribe" target="_blank" class="btn-order-vvip">👑 Order VVIP Sekarang</a>
+      <a href="https://wa.me/62882008260963?text=Halo%20Admin,%20kak%20mau%20order%20joki%20vvip%20kak." target="_blank" class="btn-order-vvip">👑 Order VVIP Sekarang</a>
     </div>
+  </div>
+</section>
 
+<!-- SEKSI BARU: CONTOH CLIP VVIP -->
+<section id="vvip-video" style="padding-top: 2rem;">
+  <div class="section-header">
+    <div class="section-label" style="background: rgba(245,200,66,0.1); color: var(--gold);">Bonus VVIP</div>
+    <h2 class="section-title">Contoh Clip Moment</h2>
+    <p class="section-desc">
+      Khusus pemesan paket VVIP, kami akan memberikan rekaman layar saat *moment* keren terjadi (misal: *dagger* atau *gocek*). 
+      <br><br>
+      <span style="color: var(--gold); font-weight: 700; border: 1px solid var(--gold); padding: 5px 10px; border-radius: 8px;">
+        ⚠️ Harap Dicatat: Kami hanya mengirim file asli (mentahan) untuk kebutuhan pamer kamu, bukan video yang sudah melalui proses editing.
+      </span>
+    </p>
+  </div>
+  <div class="video-container" data-tilt data-tilt-max="2" data-tilt-speed="500">
+    <video controls class="vvip-video">
+      <source src="aku siap melawan kejahatann.mp4" type="video/mp4">
+      Browser kamu tidak mendukung tag video ini.
+    </video>
   </div>
 </section>
 
@@ -1107,175 +424,107 @@
 
 <!-- TESTIMONIALS -->
 <section id="testimonial">
-  <div class="section-header">
-    <div class="section-label">Testimoni</div>
-    <h2 class="section-title">Kata Mereka Yang Udah Order</h2>
-    <p class="section-desc">puluhan pelanggan puas. Ini sebagian review jujur dari mereka!</p>
-  </div>
+  <div class="section-header"><div class="section-label">Testimoni</div><h2 class="section-title">Apa Kata Mereka?</h2></div>
   <div class="testimonials-grid">
-    <div class="testi-card">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"Serius cepet banget! Baru 3 jam udah selesai. Pas pilih paket VVIP emang worth banget sih, dapet update terus."</p>
-      <div class="testi-user">
-        <div class="testi-avatar">🎮</div>
-        <div>
-          <div class="testi-name">Naya</div>
-          <div class="testi-role">Paket VVIP</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi-card">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"Udah 2x order disini, ga pernah kecewa. Admin ramah, respon cepat, akun aman. Highly recommend!"</p>
-      <div class="testi-user">
-        <div class="testi-avatar">🏆</div>
-        <div>
-          <div class="testi-name">Your</div>
-          <div class="testi-role">Paket VVIP</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi-card">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"Terpercaya banget! Harga juga reasonable. Paket VVIP dapet bonus item, kaget juga wkwk. Pasti balik lagi."</p>
-      <div class="testi-user">
-        <div class="testi-avatar">⚡</div>
-        <div>
-          <div class="testi-name">Eica</div>
-          <div class="testi-role">Paket VVIP</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi-card">
-      <div class="testi-stars">★★★★☆</div>
-      <p class="testi-text">"Awalnya ragu, tapi ternyata legit! Selesai sesuai estimasi, no drama. Recommended buat temen-temen yang mau joki."</p>
-      <div class="testi-user">
-        <div class="testi-avatar">🌟</div>
-        <div>
-          <div class="testi-name">Lavina </div>
-          <div class="testi-role">Paket VVIP</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi-card">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"Wahyuw emang terpercaya sebagai streamer. Joki-nya juga profesional, ga kaleng-kaleng. Mantap jiwa!"</p>
-      <div class="testi-user">
-        <div class="testi-avatar">👑</div>
-        <div>
-          <div class="testi-name">Zaza</div>
-          <div class="testi-role">Paket VVIP</div>
-        </div>
-      </div>
-    </div>
-    
+    <div class="testi-card" data-tilt data-tilt-max="5" data-tilt-speed="400"><div class="testi-stars">★★★★★</div><p class="testi-text">"Serius cepet banget! Baru 3 jam udah selesai. Pas pilih paket VVIP emang worth banget sih, dapet update terus."</p><div class="testi-user"><div class="testi-avatar">🎮</div><div><div class="testi-name">Naya</div><div class="testi-role">Paket VVIP</div></div></div></div>
+    <div class="testi-card" data-tilt data-tilt-max="5" data-tilt-speed="400"><div class="testi-stars">★★★★★</div><p class="testi-text">"Udah 2x order disini, ga pernah kecewa. Admin ramah, respon cepat, akun aman. Highly recommend!"</p><div class="testi-user"><div class="testi-avatar">🏆</div><div><div class="testi-name">Your</div><div class="testi-role">Paket VVIP</div></div></div></div>
+    <div class="testi-card" data-tilt data-tilt-max="5" data-tilt-speed="400"><div class="testi-stars">★★★★★</div><p class="testi-text">"Terpercaya banget! Harga reasonable. Paket VVIP dapet bonus item, kaget juga wkwk. Pasti balik lagi."</p><div class="testi-user"><div class="testi-avatar">⚡</div><div><div class="testi-name">Eica</div><div class="testi-role">Paket VVIP</div></div></div></div>
+    <div class="testi-card" data-tilt data-tilt-max="5" data-tilt-speed="400"><div class="testi-stars">★★★★☆</div><p class="testi-text">"Awalnya ragu, tapi ternyata legit! Selesai sesuai estimasi, no drama. Recommended buat temen-temen."</p><div class="testi-user"><div class="testi-avatar">🌟</div><div><div class="testi-name">Lavina</div><div class="testi-role">Paket Regular</div></div></div></div>
+  </div>
 </section>
 
 <div class="wave-divider"></div>
 
 <!-- FAQ -->
-<section id="faq" class="faq">
-  <div class="section-header">
-    <div class="section-label">FAQ</div>
-    <h2 class="section-title">Pertanyaan Umum</h2>
-    <p class="section-desc">Ada yang masih bingung? Cek dulu jawaban dari pertanyaan yang sering ditanyain!</p>
-  </div>
+<section id="faq">
+  <div class="section-header"><div class="section-label">Bantuan</div><h2 class="section-title">Pertanyaan Umum (FAQ)</h2></div>
   <div class="faq-list">
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        Apakah akun saya aman saat dijoki?
-        <span class="faq-arrow">▼</span>
-      </div>
-      <div class="faq-a">100% aman! Kami menggunakan metode yang sudah teruji dan tidak akan membahayakan akun kamu. Sudah ratusan order dan tidak ada komplain soal keamanan akun.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        Berapa lama waktu pengerjaan?
-        <span class="faq-arrow">▼</span>
-      </div>
-      <div class="faq-a">Untuk paket Regular, estimasi 1–3 hari kerja tergantung antrian dan tingkat kesulitan. Untuk paket VVIP, dikerjakan prioritas dan maksimal 24 jam. Namun untuk request yang sangat kompleks bisa lebih lama — akan dikonfirmasi sebelum order.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        Metode pembayaran apa yang tersedia?
-        <span class="faq-arrow">▼</span>
-      </div>
-      <div class="faq-a">Saat Ini Kami menerima Pembayaran Lewar Sociabuz . Konfirmasi metode pembayaran bisa langsung ditanyakan saat chat ke Discord admin.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        Apakah ada garansi jika tidak berhasil?
-        <span class="faq-arrow">▼</span>
-      </div>
-      <div class="faq-a">Ada! Jika pengerjaan tidak sesuai request atau ada kendala teknis dari pihak kami, kami akan mengulang pengerjaan tanpa biaya tambahan (khusus VVIP: unlimited revisi). Untuk paket Regular revisi 1x.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        Game Roblox apa saja yang bisa dijoki?
-        <span class="faq-arrow">▼</span>
-      </div>
-      <div class="faq-a">Hampir semua game populer di Roblox bisa kami handle! Seperti Blox Fruits, Adopt Me, Pet Simulator, Arsenal, Murder Mystery, Jailbreak, dan masih banyak lagi. Tanyakan langsung ke admin untuk konfirmasi.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        Apa bedanya paket Regular dan VVIP?
-        <span class="faq-arrow">▼</span>
-      </div>
-      <div class="faq-a">Paket Regular adalah layanan standar dengan pengerjaan normal sesuai antrian. Paket VVIP memberikan prioritas utama, pengerjaan lebih cepat (max 24 jam), update real-time setiap 2 jam, revisi unlimited, bonus item spesial, dan akses grup eksklusif VVIP kami.</div>
-    </div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Apakah akun saya aman saat dijoki? <span class="faq-arrow">▼</span></div><div class="faq-a">100% aman! Kami menggunakan metode yang sudah teruji dan murni manual. Tidak ada penggunaan eksploit atau cheat berbahaya.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Berapa lama waktu pengerjaan? <span class="faq-arrow">▼</span></div><div class="faq-a">Paket Regular estimasi 1–3 hari kerja. Paket VVIP dikerjakan prioritas maksimal 24 jam. Jika request sangat kompleks, admin akan memberi info estimasi waktu di awal.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Pembayaran via apa saja? <span class="faq-arrow">▼</span></div><div class="faq-a">Untuk proses pembayaran, kamu bisa langsung tanyakan ke Admin melalui WhatsApp saat order ya! Berbagai e-wallet dan bank tersedia.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Game Roblox apa saja yang dilayani? <span class="faq-arrow">▼</span></div><div class="faq-a">Fokus utama kami adalah Violence District, tapi kami juga melayani game populer lain seperti Blox Fruits. Silakan chat admin untuk konfirmasi game lainnya!</div></div>
   </div>
 </section>
 
 <div class="wave-divider"></div>
 
 <!-- CONTACT -->
-<section id="contact" class="contact-section">
-  <div class="contact-box">
-    <div class="contact-title">Yuk, Order Sekarang! 🎮</div>
-    <p class="contact-sub">
-      Hubungi kami langsung lewat Discord untuk konsultasi gratis, tanya-tanya soal harga, atau langsung order. Admin kami siap melayani 24/7!
-    </p>
-    <a href="https://sociabuzz.com/bayok/tribe" target="_blank" class="discord-btn" style="background: linear-gradient(135deg, #e040fb, #7c3aed);">
-      <svg class="discord-icon" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
-      </svg>
-      Langsung Order Sekarang
-    </a>
-    <p class="contact-note">Klik tombol di atas untuk langsung order joki di bayok,sesuaikan paket kalian ingin regular atau VVIP</p>
-    <div class="contact-tags">
-      <span class="contact-tag">⚡ Fast Response</span>
-      <span class="contact-tag">🔒 Aman & Terpercaya</span>
-      <span class="contact-tag">🎮 Konsultasi Gratis</span>
-      <span class="contact-tag">24/7 Online</span>
+<section id="contact">
+  <div class="contact-box" data-tilt data-tilt-max="2" data-tilt-speed="1000">
+    <h2 class="section-title" style="font-size:2.5rem; margin-bottom:1rem;">Yuk, Level Up Sekarang! 🎮</h2>
+    <p class="section-desc" style="margin: 0 auto 1.5rem; color:var(--text);">Konsultasi gratis, tanya harga, atau langsung order. Admin kami siap menyambutmu di WhatsApp!</p>
+    
+    <div class="contact-buttons">
+      <!-- Tombol WA Order Pribadi -->
+      <a href="https://wa.me/62882008260963?text=halo%20kak%20aku%20mau%20order%20joki%20dong" target="_blank" class="wa-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat Admin (Order)
+      </a>
+      <!-- Tombol Grup Komunitas -->
+      <a href="https://chat.whatsapp.com/JzIhtRCNnc7L8jOU4wmE36" target="_blank" class="wa-group-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM15 11H13V9C13 8.45 12.55 8 12 8C11.45 8 11 8.45 11 9V11H9C8.45 11 8 11.45 8 12C8 12.55 8.45 13 9 13H11V15C11 15.55 11.45 16 12 16C12.55 16 13 15.55 13 15V13H15C15.55 13 16 12.55 16 12C16 11.45 15.55 11 15 11Z"/></svg>
+        Gabung Grup Komunitas WA
+      </a>
     </div>
+    <div style="font-size: 0.85rem; color: var(--muted); margin-top: 1.5rem;"><span style="color:#00ff88;">●</span> Online 24/7 Fast Response</div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">WahyuW</div>
-  <p class="footer-tagline">Joki Roblox Terpercaya • Premium Service</p>
-
+  <div class="footer-logo">Bayok Joki</div>
+  <p style="color:var(--muted); font-size:0.9rem; margin-bottom:2rem;">Premium Roblox Boosting Service</p>
   <a href="https://www.tiktok.com/@byxwy" target="_blank" class="footer-tiktok">
-    <svg class="tiktok-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.27 8.27 0 0 0 4.84 1.54V6.97a4.85 4.85 0 0 1-1.07-.28z" fill="white"/>
-    </svg>
-    @wahyuw
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.27 8.27 0 0 0 4.84 1.54V6.97a4.85 4.85 0 0 1-1.07-.28z"/></svg>
+    Follow @wahyuw di TikTok
   </a>
-
-  <p class="footer-thanks">
-    Makasih banget udah mampir ke website aku! 🙏<br>
-    Semoga aku bisa nemuin paket yang pas dan segera level up di Roblox.<br>
-    Jangan ragu buat hubungi kami kapan aja — aku selalu siap bantuin! ❤️
+  <p style="color:var(--muted); font-size:0.85rem; max-width:500px; margin: 0 auto 2rem; line-height:1.8;">
+    Terima kasih sudah berkunjung! Semoga kamu menemukan paket yang pas. Jangan ragu buat hubungi kami di WhatsApp kapan aja! ❤️
   </p>
-
-  <div class="footer-divider"></div>
-  <p class="footer-copy">
-    © 2025 <span>WahyuW</span> Joki Roblox. Made with ❤️ for gamers Indonesia.
+  <hr style="border:none; height:1px; background:var(--border); margin-bottom:1.5rem;">
+  <p style="color:rgba(255,255,255,0.3); font-size:0.8rem;">
+    © 2026 <span style="color:var(--accent2); font-weight:bold;">WahyuW</span> Joki Roblox. All Rights Reserved.
   </p>
 </footer>
 
 <script>
+  // Script Navbar Glass Effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 50) { nav.classList.add('scrolled'); }
+    else { nav.classList.remove('scrolled'); }
+  });
+
+  // Script Hamburger Menu (Mobile)
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+  
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+
+  // Tutup menu saat link diklik (di HP)
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('active');
+    });
+  });
+
+  // Script Mesin Tik
+  const text = "Joki Roblox profesional dari Bayok — streamer berpengalaman yang siap bantu kamu capai level atau item apapun dengan aman, cepat, dan terpercaya.";
+  let index = 0;
+  function typeWriter() {
+    if (index < text.length) {
+      document.getElementById("typewriter").innerHTML += text.charAt(index);
+      index++;
+      setTimeout(typeWriter, 30);
+    }
+  }
+  setTimeout(typeWriter, 1000);
+
+  // Script FAQ
   function toggleFaq(el) {
     const item = el.parentElement;
     const isOpen = item.classList.contains('open');
@@ -1283,7 +532,7 @@
     if (!isOpen) item.classList.add('open');
   }
 
-  // Scroll reveal animation
+  // Script Animasi Muncul (Scroll)
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -1293,10 +542,10 @@
     });
   }, { threshold: 0.1 });
 
-  document.querySelectorAll('.step-card, .price-card, .testi-card, .faq-item').forEach(el => {
+  document.querySelectorAll('.step-card, .price-card, .testi-card, .faq-item, .video-container').forEach(el => {
     el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
     observer.observe(el);
   });
 </script>
